@@ -279,7 +279,9 @@
                                                     (with-disconnect-handler
                                                       (lambda ()
                                                         (oauth2-get-access-token auth-url token-url
-                                                                                 (get-pref 'sirmail:oauth2-client-id)))))))
+                                                                                 (get-pref 'sirmail:oauth2-client-id)
+                                                                                 (get-pref 'sirmail:oauth2-client-server-cert)
+                                                                                 (get-pref 'sirmail:oauth2-client-server-key)))))))
                                            (let ([p (get-pw-from-user (USERNAME) main-frame)])
                                              (unless p (raise-user-error 'connect "connection canceled"))
                                              p))])

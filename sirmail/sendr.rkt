@@ -477,7 +477,9 @@
                                                           (lambda (break-bad break-ok)
                                                             (break-ok)
                                                             (oauth2-get-access-token auth-url token-url
-                                                                                     (get-pref 'sirmail:oauth2-send-client-id)))
+                                                                                     (get-pref 'sirmail:oauth2-send-client-id)
+                                                                                     (get-pref 'sirmail:oauth2-client-server-cert)
+                                                                                     (get-pref 'sirmail:oauth2-client-server-key)))
                                                           void)))
                                                      (lambda () (custodian-shutdown-all c)))))
                                             (let ([p (get-pw-from-user smtp-auth-user mailer-frame)])

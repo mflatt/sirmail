@@ -4,7 +4,9 @@
 
 (provide oauth2-get-access-token)
 
-(define (oauth2-get-access-token auth-url token-url client-id)
+(define (oauth2-get-access-token auth-url token-url client-id cert-path key-path)
+  (unless cert-path (error "OAuth2 local certificate path not available"))
+  (unless key-path (error "OAuth2 local key path not available"))
   (define the-oauth2
     (oauth2/request-auth-code/browser
      (oauth2-auth-server #:auth-url auth-url
@@ -20,6 +22,6 @@
        "https://outlook.office.com/POP.AccessAsUser.All"
        "https://outlook.office.com/SMTP.Send offline_access")
      #:servlet-path #f
-     #:ssl-cert "/Users/mflatt/handin/server/server-cert.pem"
-     #:ssl-key "/Users/mflatt/handin/server/private-key.pem"))
+     #:ssl-cert cert-path
+     #:ssl-key key-path))
   (send the-oauth2 get-access-token #:re-acquire? #t))

@@ -59,6 +59,8 @@
   (preferences:set-default 'sirmail:oauth2-send-auth-url #f url-string-or-false?)
   (preferences:set-default 'sirmail:oauth2-send-token-url #f url-string-or-false?)
   (preferences:set-default 'sirmail:oauth2-send-client-id #f string-or-false?)
+  (preferences:set-default 'sirmail:oauth2-client-server-cert #f abs-path-or-false?)
+  (preferences:set-default 'sirmail:oauth2-client-server-key #f abs-path-or-false?)
 
   (preferences:set-default 'sirmail:local-directory 
 			   (build-path (find-system-path 'home-dir)
@@ -510,11 +512,12 @@
       (make-text-field "Auth URL" p 20 'sirmail:oauth2-send-auth-url #t check-url (lambda (x) x) (lambda (x) x))
       (make-text-field "Token URL" p 20 'sirmail:oauth2-send-token-url #t check-url (lambda (x) x) (lambda (x) x))
       (make-text-field "Client ID" p 20 'sirmail:oauth2-send-client-id #t check-client-id (lambda (x) x) (lambda (x) x))
-
       (make-file/directory-button #t #f p
 				  'sirmail:sent-directory
 				  "Save Sent Files")
-
+      (make-text-field "Client ID" p 20 'sirmail:oauth2-send-client-id #t check-client-id (lambda (x) x) (lambda (x) x))
+      (make-file/directory-button #f #f p 'sirmail:oauth2-client-server-cert "Local server certificate")
+      (make-file/directory-button #f #f p 'sirmail:oauth2-client-server-key "Local server private key")
 
       (make-text-field "Default \"To\" domain" p 20 'sirmail:default-to-domain #f check-host-address (lambda (x) x) (lambda (x) x))
       (make-text-field "BCC line" p 20 'sirmail:bcc #t void (lambda (x) x) (lambda (x) x))
