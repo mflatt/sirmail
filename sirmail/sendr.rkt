@@ -365,7 +365,7 @@
         
         (define c (new canvas:color% 
                        [parent (send mailer-frame get-area-container)]
-                       [style '(auto-hscroll no-border)]))
+                       [style '(auto-hscroll #;no-border)]))
         (send c set-scroll-via-copy #t)
         (define message-editor-super%
           (color:text-mixin 

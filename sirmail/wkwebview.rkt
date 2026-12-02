@@ -27,7 +27,7 @@
 (define _NSInteger _int)
 (define NSURLSessionAuthChallengeUseCredential 0)
 
-;; We allocate one frame in its' own eventspace, so we
+;; We allocate one frame in its own eventspace, so we
 ;; don't have to worry about freeing any non-local
 ;; WebKit resources
 (define browser-eventspace (make-eventspace))

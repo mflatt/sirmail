@@ -34,9 +34,11 @@
          net/sendurl
          openssl/mzssl
          file/md5
+         (prefix-in rhombus-html: (lib "html/main.rhm"))
          "debug.rkt"
          "badge.rkt"
-         "oauth2.rkt")
+         "oauth2.rkt"
+         "convert.rkt")
 
 (require (only-in racket/base log-error))
 
@@ -1051,7 +1053,7 @@
            (set! tracking-on? #f)
            (reset-sorting-tracking)]))
 
-      (super-new (style '(hide-hscroll hide-vscroll no-border)))
+      (super-new (style '(hide-hscroll hide-vscroll #;no-border)))
       (set-no-sublists #t)
       (selectable #f)))
   
@@ -2555,7 +2557,7 @@
              (hash-set! ht msg res)
              res))))))
   
-  (define re:re (regexp "[rR][eE]: *|[fF][wW][dD]?: *"))
+  (define re:re (regexp "(?:(?:回复|[rR][eE]): *|[fF][wW][dD]?: *)*"))
   ;; subject<? : message message -> boolean
   ;; compares messages by subject lines, defaults to uid if subjects are equal.
   (define (subject<? a b)
@@ -2895,7 +2897,12 @@
                                      (let-values ([(in out) (make-pipe)])
                                        (slurp-stream ent out)
                                        (close-output-port out)
-                                       (render-html-to-text in target img-mode? #f))
+                                       (let-values ([(in2 out2) (make-pipe)])
+                                         ;; detect encoding and convert, and also use the robust
+                                         ;; Rhombus HTML parser to sanitize
+                                         (rhombus-html:write (rhombus-html:read #:in (convert-html-port in)) #:out out2)
+                                         (close-output-port out2)
+                                         (render-html-to-text in2 target img-mode? #f)))
                                      (status "")))
                                  close-frame)
                                 (unless text-obj
