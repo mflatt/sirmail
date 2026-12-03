@@ -52,6 +52,7 @@
   (preferences:set-default 'sirmail:imap-server "imap.racket-lang.org" ip-string?)
   (preferences:set-default 'sirmail:use-ssl? #f boolean?)
   (preferences:set-default 'sirmail:server-certificate #f abs-path-or-false?)
+  (un/marshall-path 'sirmail:server-certificate)
   (preferences:set-default 'sirmail:smtp-server "sendmail.racket-lang.org" ip-string?)
   (preferences:set-default 'sirmail:oauth2-auth-url #f url-string-or-false?)
   (preferences:set-default 'sirmail:oauth2-token-url #f url-string-or-false?)
@@ -61,6 +62,8 @@
   (preferences:set-default 'sirmail:oauth2-send-client-id #f string-or-false?)
   (preferences:set-default 'sirmail:oauth2-client-server-cert #f abs-path-or-false?)
   (preferences:set-default 'sirmail:oauth2-client-server-key #f abs-path-or-false?)
+  (un/marshall-path 'sirmail:oauth2-client-server-cert)
+  (un/marshall-path 'sirmail:oauth2-client-server-key)
 
   (preferences:set-default 'sirmail:local-directory 
 			   (build-path (find-system-path 'home-dir)
@@ -135,6 +138,9 @@
       (preferences:set-default 'sirmail:frame-height 
 			       (min display-width fw)
 			       (lambda (x) (and (number? x) (<= 0 x 32768))))))
+  (preferences:set-default 'sirmail:sender-frame-height
+			   #f
+			   (lambda (x) (or (not x) (and (number? x) (<= 0 x 32768)))))
 
   (define (xywh-okay? n)
     (and (number? n)
@@ -515,7 +521,6 @@
       (make-file/directory-button #t #f p
 				  'sirmail:sent-directory
 				  "Save Sent Files")
-      (make-text-field "Client ID" p 20 'sirmail:oauth2-send-client-id #t check-client-id (lambda (x) x) (lambda (x) x))
       (make-file/directory-button #f #f p 'sirmail:oauth2-client-server-cert "Local server certificate")
       (make-file/directory-button #f #f p 'sirmail:oauth2-client-server-key "Local server private key")
 

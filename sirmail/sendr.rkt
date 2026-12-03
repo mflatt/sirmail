@@ -53,9 +53,6 @@
         
       (define FRAME-WIDTH 560)
       (define FRAME-HEIGHT 600)
-      (let-values ([(display-width display-height) (get-display-size)])
-	(set! FRAME-HEIGHT (min display-height FRAME-HEIGHT))
-	(set! FRAME-WIDTH (min display-width FRAME-WIDTH)))
 
       (define FORWARD-LIST-HEIGHT 50)
 
@@ -305,12 +302,20 @@
                        (exit-sirmail "mailer close"))
 		     (define/override (on-drop-file f)
 		       (add-enclosure-file f #t))
+		     (define/override (on-size w h)
+		       (put-pref 'sirmail:sender-frame-height h))
                      (super-instantiate ())
 		     (accept-drop-files #t)
                      (when send-icon
                        (set-icon send-icon send-icon-mask))))
-        (define mailer-frame (make-object f% "Send Mail" #f FRAME-WIDTH FRAME-HEIGHT))
-        
+	(define mailer-frame 
+	  (let-values ([(display-width display-height) (get-display-size)])
+	    (define h (or (get-pref 'sirmail:sender-frame-height)
+			  FRAME-HEIGHT))
+            (make-object f% "Send Mail" #f
+			 (min display-width FRAME-WIDTH)
+			 (min display-height h))))
+
         (define mb (send mailer-frame get-menu-bar))
         (define file-menu (make-object menu% "File" mb))
         (define edit-menu (make-object menu% "Edit" mb))
